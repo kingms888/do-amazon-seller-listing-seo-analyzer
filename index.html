@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Amazon Seller Listing SEO Analyzer – Optimize for A9</title>
+  <meta name="description" content="Free Amazon listing SEO analyzer for sellers. Improve organic traffic with product title optimizer, keyword tool, and A9 algorithm insights.">
+  <meta name="keywords" content="amazon seo, listing analyzer, keyword tool amazon, product title optimizer, amazon seller tool">
+  <meta name="author" content="SellerTool Labs (demo)">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Amazon Seller Listing SEO Analyzer">
+  <meta property="og:description" content="Optimize your Amazon listings for A9 algorithm. Real‑time title & keyword analysis.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/amazon-seo-analyzer">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: #f4f7fc;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      max-width: 780px;
+      width: 100%;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      padding: 24px 20px 32px;
+      margin: 12px 0 20px;
+    }
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b1a2e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    h1 small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #2a6f97;
+      background: #e0effa;
+      padding: 4px 12px;
+      border-radius: 40px;
+      margin-left: 4px;
+    }
+    .subhead {
+      color: #2c3e50;
+      margin: 8px 0 20px 0;
+      font-size: 1rem;
+      border-left: 4px solid #f59e0b;
+      padding-left: 14px;
+      background: #fef9e7;
+      border-radius: 0 12px 12px 0;
+      line-height: 1.4;
+    }
+    .tool-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e9edf4;
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .card-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #0b1a2e;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title i {
+      font-size: 1.4rem;
+    }
+    label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1f2a44;
+      display: block;
+      margin: 12px 0 4px;
+    }
+    textarea, input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cfd9e6;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      background: #fafcff;
+      transition: 0.2s;
+      resize: vertical;
+    }
+    textarea:focus, input:focus {
+      border-color: #1e6f9f;
+      outline: 2px solid #add6ff;
+      background: white;
+    }
+    .row-2col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 8px 0 4px;
+    }
+    .row-2col > * {
+      flex: 1 1 140px;
+    }
+    .btn {
+      background: #1e6f9f;
+      color: white;
+      border: none;
+      border-radius: 40px;
+      padding: 12px 22px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 8px rgba(0,55,100,0.1);
+    }
+    .btn:hover {
+      background: #0f4b70;
+      transform: scale(0.98);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #1e6f9f;
+      color: #1e6f9f;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #e3f0fa;
+    }
+    .result-box {
+      background: #f0f5fe;
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 18px;
+      border-left: 4px solid #1e6f9f;
+    }
+    .score-badge {
+      display: inline-block;
+      background: #1e6f9f;
+      color: white;
+      border-radius: 40px;
+      padding: 4px 16px;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin: 10px 0 4px;
+    }
+    .stat-item {
+      background: white;
+      border-radius: 40px;
+      padding: 6px 16px 6px 12px;
+      font-size: 0.9rem;
+      border: 1px solid #dce5f0;
+    }
+    .keyword-tag {
+      display: inline-block;
+      background: #e6f0fa;
+      border-radius: 20px;
+      padding: 4px 14px;
+      margin: 4px 6px 4px 0;
+      font-size: 0.85rem;
+      border: 1px solid #b9d1e8;
+    }
+    .ad-placeholder {
+      background: #f9fafb;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin: 20px 0 8px;
+      border: 1px dashed #bcc9db;
+      color: #2c3e50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ad-placeholder span {
+      font-weight: 500;
+    }
+    .ad-placeholder .ad-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6b7b8f;
+    }
+    .affiliate-resource {
+      background: #f2f6ec;
+      border-radius: 18px;
+      padding: 16px;
+      margin: 16px 0 10px;
+      border: 1px solid #d0dfc7;
+    }
+    .affiliate-resource h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1d4a2c;
+      margin-bottom: 6px;
+    }
+    .affiliate-resource ul {
+      list-style: none;
+      padding-left: 4px;
+    }
+    .affiliate-resource li {
+      padding: 6px 0;
+      border-bottom: 1px solid #dce8d3;
+    }
+    .affiliate-resource li a {
+      text-decoration: none;
+      color: #1f5e3a;
+      font-weight: 500;
+    }
+    .affiliate-resource li a:hover {
+      text-decoration: underline;
+    }
+    .privacy-note {
+      background: #edf2f9;
+      border-radius: 40px;
+      padding: 10px 18px;
+      margin-top: 28px;
+      font-size: 0.8rem;
+      color: #1f3a57;
+      text-align: center;
+      border: 1px solid #cbdae9;
+    }
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .inline-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+    @media (max-width: 500px) {
+      .container { padding: 16px; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>
+      📦 Amazon SEO Analyzer
+      <small>for A9</small>
+    </h1>
+    <div class="subhead">
+      ⚡ Optimize your product listing for organic traffic • title • keywords • backend terms
+    </div>
+  </header>
+
+  <main class="tool-grid">
+    <!-- CORE TOOL: Listing Analyzer -->
+    <section class="card" aria-label="Listing analyzer core">
+      <div class="card-title">
+        <span>🔎</span> Product Title &amp; Keyword Analyzer
+      </div>
+      <form id="seoForm" novalidate>
+        <label for="productTitle">Product Title (Amazon style)</label>
+        <textarea id="productTitle" rows="2" placeholder="e.g. Premium Yoga Mat 6mm Non Slip Exercise Mat for Women Men, Eco Friendly TPE Fitness Mat with Carrying Strap">Premium Yoga Mat 6mm Non Slip Exercise Mat for Women Men, Eco Friendly TPE Fitness Mat with Carrying Strap</textarea>
+        
+        <div class="row-2col">
+          <div>
+            <label for="searchTerms">Frontend keywords / bullet points</label>
+            <textarea id="searchTerms" rows="3" placeholder="yoga mat, non slip, exercise mat, eco friendly, fitness mat, carrying strap">yoga mat, non slip, exercise mat, eco friendly, fitness mat, carrying strap</textarea>
+          </div>
+          <div>
+            <label for="backendTerms">Backend search terms (optional)</label>
+            <textarea id="backendTerms" rows="3" placeholder="workout mat, pilates mat, gym mat, meditation mat">workout mat, pilates mat, gym mat, meditation mat</textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 4px;">
+          <button type="submit" class="btn" id="analyzeBtn">🚀 Analyze Listing</button>
+          <button type="reset" class="btn btn-outline" id="resetBtn">↺ Reset example</button>
+        </div>
+      </form>
+
+      <!-- Results area -->
+      <div id="resultsContainer" class="result-box" style="display: block;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+          <span style="font-weight: 600;">📊 SEO Score</span>
+          <span class="score-badge" id="seoScoreDisplay">82</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-item" id="titleLengthStat">📏 Title: 98 chars</span>
+          <span class="stat-item" id="keywordCountStat">🔑 Keywords: 12</span>
+          <span class="stat-item" id="backendCountStat">🏷️ Backend: 4</span>
+        </div>
+        <div style="margin: 12px 0 4px; font-weight: 500;">🧩 Top keywords found</div>
+        <div id="keywordTagsContainer">
+          <span class="keyword-tag">yoga mat</span>
+          <span class="keyword-tag">non slip</span>
+          <span class="keyword-tag">exercise mat</span>
+          <span class="keyword-tag">eco friendly</span>
+          <span class="keyword-tag">fitness mat</span>
+          <span class="keyword-tag">carrying strap</span>
+        </div>
+        <div style="margin-top: 10px; font-size:0.9rem; background: #ffffffb3; padding: 6px 12px; border-radius: 40px;">
+          💡 <span id="suggestionText">Add more backend keywords like "workout mat, pilates mat".</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD PLACEHOLDER (visible) -->
+    <div class="ad-placeholder" role="complementary" aria-label="sponsored suggestion">
+      <div>
+        <span class="ad-label">📢 SPONSORED</span>
+        <span style="margin-left: 12px;">🚀 <strong>SellerSprite</strong> – Keyword research for Amazon sellers</span>
+      </div>
+      <span style="font-size:0.9rem; background:#eef3f9; padding:4px 12px; border-radius:40px;">Learn more ›</span>
+    </div>
+
+    <!-- AFFILIATE / RESOURCE PLACEHOLDER -->
+    <section class="affiliate-resource" aria-label="recommended tools">
+      <h3>📘 Amazon Seller Resources (affiliate)</h3>
+      <ul>
+        <li><a href="#" rel="nofollow sponsored">Helium 10 – Full suite for Amazon SEO</a></li>
+        <li><a href="#" rel="nofollow sponsored">Jungle Scout – Product research &amp; keyword tool</a></li>
+        <li><a href="#" rel="nofollow sponsored">Viral Launch – Listing optimizer &amp; A9 insights</a></li>
+      </ul>
+      <p style="font-size:0.75rem; margin-top:6px; color:#3d5a3e;">* As an Amazon Associate we may earn from qualifying purchases.</p>
+    </section>
+  </main>
+
+  <!-- PRIVACY NOTE + anonymous event function -->
+  <div class="privacy-note" id="privacyNote">
+    🔒 <strong>Privacy note:</strong> Events may be counted anonymously for product improvement. No personal data collected.
+    <span style="display:inline-block; margin-left: 8px; font-size:0.8rem; opacity:0.8;">(reportEvent dummy)</span>
+  </div>
+  <div class="footer-meta">
+    <span style="font-size:0.7rem; color:#4a5b72;">Amazon Seller Listing SEO Analyzer v0.1</span>
+    <span style="font-size:0.7rem; color:#4a5b72;">⚙️ works offline</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- reportEvent function (global) ----------
+    window.reportEvent = function(name, payload) {
+      if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 0) {
+        try {
+          const body = JSON.stringify({ event: name, payload: payload, timestamp: new Date().toISOString() });
+          // Use sendBeacon or fetch (no blocking)
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(window.ORGANISM_METRICS_ENDPOINT, body);
+          } else {
+            fetch(window.ORGANISM_METRICS_ENDPOINT, { method: 'POST', body: body, keepalive: true });
+          }
+        } catch (e) {
+          // silently ignore
+        }
+      }
+    };
+    // set dummy endpoint (not configured) – if you set window.ORGANISM_METRICS_ENDPOINT, events will be sent.
+    // For demo, we leave it undefined => no actual post.
+    // window.ORGANISM_METRICS_ENDPOINT = "https://example.com/metrics";  // (uncomment to test, but not active)
+
+    // ---------- DOM refs ----------
+    const titleInput = document.getElementById('productTitle');
+    const frontendInput = document.getElementById('searchTerms');
+    const backendInput = document.getElementById('backendTerms');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const seoScoreDisplay = document.getElementById('seoScoreDisplay');
+    const titleLengthStat = document.getElementById('titleLengthStat');
+    const keywordCountStat = document.getElementById('keywordCountStat');
+    const backendCountStat = document.getElementById('backendCountStat');
+    const keywordTagsContainer = document.getElementById('keywordTagsContainer');
+    const suggestionText = document.getElementById('suggestionText');
+
+    // ---------- helper: extract keywords from comma / space separated? ----------
+    function extractKeywords(text) {
+      if (!text.trim()) return [];
+      // split by comma, semicolon, or newline, then clean
+      const parts = text.split(/[,;\n]+/).map(s => s.trim().toLowerCase()).filter(s => s.length > 0);
+      // also split multi-word phrases? keep as phrase
+      return [...new Set(parts)];
+    }
+
+    // ---------- core analyze function ----------
+    function analyzeListing(title, frontendKeywords, backendKeywords) {
+      // title stats
+      const titleClean = title.trim();
+      const titleLength = titleClean.length;
+      const titleWords = titleClean.split(/\s+/).filter(w => w.length > 0);
+      const wordCount = titleWords.length;
+
+      // frontend keywords array
+      const frontKw = extractKeywords(frontendKeywords);
+      const backKw = extractKeywords(backendKeywords);
+
+      // combined unique keywords from frontend + backend
+      const allKw = [...new Set([...frontKw, ...backKw])];
+
+      // count how many of those keywords appear in title (case‑insensitive)
+      let matchedInTitle = 0;
+      const matchedKeywords = [];
+      allKw.forEach(kw => {
+        if (titleClean.toLowerCase().includes(kw)) {
+          matchedInTitle++;
+          matchedKeywords.push(kw);
+        }
+      });
+
+      // scoring: base 40, + title length bonus (ideal 60-120 chars) + keyword density
+      let score = 40;
+      // title length score (0-25)
+      if (titleLength >= 60 && titleLength <= 120) score += 25;
+      else if (titleLength >= 40 && titleLength < 60) score += 15;
+      else if (titleLength > 120 && titleLength <= 150) score += 15;
+      else if (titleLength > 150) score += 5;
+      else score += 5;
+
+      // keyword match bonus (max 25)
+      const matchRatio = allKw.length > 0 ? matchedInTitle / allKw.length : 0;
+      score += Math.round(matchRatio * 25);
+
+      // backend keyword bonus (up to 10)
+      const backendBonus = Math.min(backKw.length * 2, 10);
+      score += backendBonus;
+
+      // cap at 100
+      score = Math.min(100, Math.max(0, score));
+
+      // suggestions
+      let suggestion = '';
+      if (titleLength < 50) suggestion = '📌 Title too short. Add more descriptive words (60-120 chars recommended).';
+      else if (titleLength > 150) suggestion = '📌 Title is long. Consider keeping under 120 chars for A9.';
+      else if (matchedInTitle < 2 && allKw.length > 0) suggestion = '📌 Include important keywords in the title.';
+      else if (backKw.length === 0) suggestion = '📌 Add backend search terms (e.g., synonyms, misspellings).';
+      else if (score > 80) suggestion = '✅ Strong listing! Consider A/B testing titles.';
+      else suggestion = '📌 Improve keyword coverage in title & backend.';
+
+      // build keyword tags (show up to 12)
+      const displayKeywords = allKw.slice(0, 12);
+
+      return {
+        score,
+        titleLength,
+        wordCount,
+        frontKwCount: frontKw.length,
+        backKwCount: backKw.length,
+        matchedKeywords,
+        allKwCount: allKw.length,
+        suggestion,
+        displayKeywords
+      };
+    }
+
+    // ---------- render results ----------
+    function renderResults(result) {
+      seoScoreDisplay.textContent = result.score;
+      titleLengthStat.textContent = `📏 Title: ${result.titleLength} chars`;
+      keywordCountStat.textContent = `🔑 Keywords: ${result.frontKwCount}`;
+      backendCountStat.textContent = `🏷️ Backend: ${result.backKwCount}`;
+      
+      // keyword tags
+      let tagsHtml = '';
+      if (result.displayKeywords.length === 0) {
+        tagsHtml = '<span class="keyword-tag">(no keywords)</span>';
+      } else {
+        result.displayKeywords.forEach(kw => {
+          tagsHtml += `<span class="keyword-tag">${kw}</span>`;
+        });
+      }
+      keywordTagsContainer.innerHTML = tagsHtml;
+      suggestionText.textContent = result.suggestion;
+    }
+
+    // ---------- perform analysis from current inputs ----------
+    function performAnalysis() {
+      const title = titleInput.value || '';
+      const front = frontendInput.value || '';
+      const back = backendInput.value || '';
+      const result = analyzeListing(title, front, back);
+      renderResults(result);
+      // fire anonymous event (if endpoint configured)
+      window.reportEvent('listing_analyzed', {
+        score: result.score,
+        titleLength: result.titleLength,
+        keywordCount: result.frontKwCount,
+        backendCount: result.backKwCount
+      });
+    }
+
+    // ---------- set default example (same as placeholder) ----------
+    function setDefaultExample() {
+      titleInput.value = 'Premium Yoga Mat 6mm Non Slip Exercise Mat for Women Men, Eco Friendly TPE Fitness Mat with Carrying Strap';
+      frontendInput.value = 'yoga mat, non slip, exercise mat, eco friendly, fitness mat, carrying strap';
+      backendInput.value = 'workout mat, pilates mat, gym mat, meditation mat';
+      performAnalysis();
+    }
+
+    // ---------- reset to example ----------
+    resetBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      setDefaultExample();
+      window.reportEvent('reset_example', {});
+    });
+
+    // ---------- form submit ----------
+    document.getElementById('seoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      performAnalysis();
+    });
+
+    // ---------- init on page load ----------
+    document.addEventListener('DOMContentLoaded', function() {
+      setDefaultExample();
+      // additional event: page view
+      window.reportEvent('page_view', { tool: 'amazon listing seo analyzer' });
+    });
+
+    // also if user types, we could auto-analyze? but we keep manual.
+    // but for better UX, we can add a small debounce? not needed.
+
+  })();
+</script>
+
+<!-- ensure ORGANISM_METRICS_ENDPOINT is configurable but not set by default -->
+</body>
+</html>
